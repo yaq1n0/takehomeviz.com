@@ -42,7 +42,7 @@ takehomeviz/
 ├── packages/
 │   ├── engine/          # pure TS, zero runtime deps — tax math
 │   └── web/             # Vue 3 SPA consuming the engine
-├── .github/workflows/   # CI + GitHub Pages deploy
+├── .github/workflows/   # CI
 └── PLAN.md              # design doc
 ```
 
@@ -61,3 +61,13 @@ pnpm install
 pnpm build // you need to build the engine first
 pnpm dev // then you can run the websit
 ```
+
+## Deploy
+
+The site is served as static assets by a Cloudflare Worker (`takehomeviz`), configured in `wrangler.jsonc` at the repo root. It publishes `packages/web/dist`; unknown paths fall back to `index.html` (`not_found_handling: "single-page-application"`).
+
+- **Production:** Cloudflare Workers Builds runs `pnpm run build` then `wrangler deploy` on every push to `main`.
+- **Previews:** pushes to any other branch (including PR branches) run `pnpm run build` then `wrangler versions upload`, which gives a preview URL without touching production.
+- **Manual:** `pnpm run deploy` builds and deploys from your machine (needs `wrangler login`). Use `pnpm run deploy`, not `pnpm deploy`, which is a built-in pnpm command.
+
+`takehomeviz.com` and `www.takehomeviz.com` are attached to the Worker as custom domains; `www` redirects to the main domain.
