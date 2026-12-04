@@ -1,8 +1,8 @@
 import { defineConfig } from 'vitest/config';
 import vue from '@vitejs/plugin-vue';
 
-// Base path: served at root by default; override with VITE_BASE for subpath deploys
-// (e.g. GitHub Pages project sites at /<repo>/).
+// Base path: served at root by default (the Cloudflare Worker serves dist/ at /);
+// override with VITE_BASE only for a subpath deploy.
 const base = process.env['VITE_BASE'] ?? '/';
 
 export default defineConfig({
