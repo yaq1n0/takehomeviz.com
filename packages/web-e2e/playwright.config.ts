@@ -3,9 +3,8 @@ import { defineConfig, devices } from '@playwright/test';
 /**
  * Playwright config for @takehomeviz/web.
  *
- * Runs two projects:
+ * Runs one project:
  *   - chromium: desktop, runs every test except those tagged @mobile-only.
- *   - mobile-webkit: iPhone 13 profile, runs only tests tagged @mobile.
  */
 export default defineConfig({
   testDir: './tests',
