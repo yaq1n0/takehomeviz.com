@@ -19,7 +19,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",
-    "@playwright/test": "^1.48.0",
+    "@playwright/test": "^1.65.2",
     "@takehomeviz/web": "workspace:*",
     "@types/node": "^22.10.0",
     "lz-string": "^1.5.0",

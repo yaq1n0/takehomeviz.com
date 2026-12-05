@@ -25,6 +25,9 @@ test.describe('Accessibility smoke', () => {
     await expect
       .poll(() => page.evaluate(() => document.documentElement.classList.contains('dark')))
       .toBe(true);
+    // The theme switch runs CSS colour transitions (body: 200ms). Let them
+    // finish so axe measures the final dark palette, not mid-fade colours.
+    await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
 
     const results = await new AxeBuilder({ page }).analyze();
     const severe = results.violations.filter(
